@@ -1,0 +1,110 @@
+{
+  "type": "div",
+  "props": {
+    "className": "word-game"
+  },
+  "children": [
+    {
+      "type": "InitialiseGame",
+      "props": {
+        "statusField": "status",
+        "answerField": "answer"
+      }
+    },
+    {
+      "type": "BoardExtensions",
+      "children": [
+        {
+          "type": "div",
+          "props": {
+            "className": "board"
+          },
+          "children": [
+            {
+              "type": "Iterator",
+              "props": {
+                "dataArrField": "board"
+              },
+              "children": [
+                {
+                  "type": "div",
+                  "props": {
+                    "className": "row"
+                  },
+                  "children": [
+                    {
+                      "type": "Iterator",
+                      "children": [
+                        {
+                          "type": "Cell",
+                          "props": {
+                            "className": "cell"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "KeyboardExtensions",
+      "children": [
+        {
+          "type": "div",
+          "props": {
+            "className": "keyboard"
+          },
+          "children": [
+            {
+              "type": "Iterator",
+              "props": {
+                "dataArrField": "keyboard"
+              },
+              "children": [
+                {
+                  "type": "div",
+                  "props": {
+                    "className": "keyboard-row"
+                  },
+                  "children": [
+                    {
+                      "type": "Iterator",
+                      "children": [
+                        {
+                          "type": "Key",
+                          "props": {
+                            "className": "key"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "KeyboardInput",
+      "props": {
+        "draftGuessField": "draftGuess",
+        "statusField": "status"
+      }
+    },
+    {
+      "type": "SubmitGuess",
+      "props": {
+        "draftGuessField": "draftGuess",
+        "guessesField": "guesses",
+        "statusField": "status"
+      }
+    }
+  ]
+}

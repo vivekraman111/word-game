@@ -86,9 +86,11 @@ export function useField(path, options = {}) {
 
   const { setField } = api;
 
-  const derivedField = derivedFields
-    ? navigatePath(derivedFields, path)
-    : undefined;
+  let derivedField;
+
+  if (path != null && derivedFields) {
+    derivedField = navigatePath(derivedFields, path);
+  }
 
   if (derivedField?.editable && !derivedField.sourceField) {
     throw new Error(`Editable derived field "${path}" requires sourceField`);
@@ -119,36 +121,42 @@ function getByPath(data, derivedFields = null, path, options = {}) {
   }
 
   if (result === undefined && derivedFields) {
-    const derivedField = navigatePath(derivedFields, path);
-    const { sourceField, editable, fn } = derivedField;
-    if (sourceField && editable && fn && includeSourceIndex) {
-      const tracedData = produce(data, (draft) => {
-        const sourceArray = navigatePath(draft, sourceField);
+    let derivedField = navigatePath(derivedFields, path);
+    if(derivedField) {
+      if (typeof derivedField === "function") {
+          derivedField = { fn: derivedField };
+      }
+      
+      const { sourceField, editable, fn } = derivedField;
+      if (sourceField && editable && fn && includeSourceIndex) {
+        const tracedData = produce(data, (draft) => {
+          const sourceArray = navigatePath(draft, sourceField);
 
-        const tracedArray = sourceArray.map((value, sourceIndex) =>
-          attachMetadata(value, sourceIndex)
-        );
+          const tracedArray = sourceArray.map((value, sourceIndex) =>
+            attachMetadata(value, sourceIndex)
+          );
 
-        setByPath(draft, sourceField, tracedArray);
-      });
+          setByPath(draft, sourceField, tracedArray);
+        });
 
-      const tracedResult = fn(tracedData);
+        const tracedResult = fn(tracedData);
 
-      result = tracedResult.map((tracedValue) => {
-        const { value, metadata: sourceIndex } = stripMetadata(tracedValue);
+        result = tracedResult.map((tracedValue) => {
+          const { value, metadata: sourceIndex } = stripMetadata(tracedValue);
 
-        return {
+          return {
+            value,
+            sourceIndex,
+          };
+        });
+      } else if (includeSourceIndex) {
+        result = fn(data).map((value, sourceIndex) => ({
           value,
           sourceIndex,
-        };
-      });
-    } else if (includeSourceIndex) {
-      result = fn(data).map((value, sourceIndex) => ({
-        value,
-        sourceIndex,
-      }));
-    } else {
-      result = fn(data);
+        }));
+      } else {
+        result = fn(data);
+      }
     }
   }
 

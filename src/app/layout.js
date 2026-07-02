@@ -1,8 +1,8 @@
 import "./reset.css";
-import "../content/shopping-list.css";
+import "../content/styles.css";
 
 export const metadata = {
-  title: "Shopping List",
+  title: "Word Game",
   description: "Prototype for the react-content design pattern",
 };
 

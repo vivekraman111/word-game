@@ -1,0 +1,95 @@
+.App {
+	min-height: 100dvh;
+	font-family: sans-serif;
+	xbackground-color: hsl(5deg 80% 90%);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.word-game {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+	align-items: center;
+	--gap: 4px;
+	--color-absent: hsl(216deg 4% 48%);
+	--color-present: hsl(52deg 54% 55%);
+	--color-correct: hsl(115deg 31% 53%);
+}
+
+.board {
+	display: flex;
+	flex-direction: column;
+	gap: var(--gap);
+}
+
+.row {
+	display: flex;
+	gap: var(--gap);
+}
+
+.cell {
+	width: 3.5rem;
+	aspect-ratio: 1 / 1;
+	display: grid;
+	place-content: center;
+	border: 1px solid #bbb;
+	font-size: 1.75rem;
+	font-weight: bold;
+}
+
+.cell.absent {
+	color: white;
+	background-color: var(--color-absent);
+	border: none;
+}
+
+.cell.present {
+	color: white;
+	background-color: var(--color-present);
+	border: none;
+}
+
+.cell.correct {
+	color: white;
+	background-color: var(--color-correct);
+	border: none;
+}
+
+.keyboard {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--gap);
+}
+
+.keyboard-row {
+	display: flex;
+	gap: var(--gap);
+}
+
+.key {
+	border: none;
+	margin: 0;
+	cursor: pointer;
+	padding: 16px 12px;
+	font-size: 0.875rem;
+	font-weight: bold;
+	border-radius: 4px;
+}
+
+.key.absent {
+	color: white;
+	background-color: var(--color-absent);
+}
+
+.key.present {
+	color: white;
+	background-color: var(--color-present);
+}
+
+.key.correct {
+	color: white;
+	background-color: var(--color-correct);
+}

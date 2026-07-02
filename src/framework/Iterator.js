@@ -30,9 +30,37 @@ export function useIterationIndex() {
 }
 
 export default function Iterator({ dataArrField, children }) {
-  const [renderedItems, setItems] = useField(dataArrField, {
+  // const [renderedItems, setItems] = useField(dataArrField, {
+  //   includeSourceIndex: true,
+  // });
+
+  const fieldHandle = useField(dataArrField, {
     includeSourceIndex: true,
   });
+
+  const iterationContext = React.use(IterationContext);
+
+  let renderedItems;
+  let setItems;
+
+  if (dataArrField === undefined) {
+    if (!iterationContext) {
+      throw new Error(
+        "Iterator without dataArrField must be nested inside another Iterator"
+      );
+    }
+
+    renderedItems = iterationContext.value.map(
+      (value, sourceIndex) => ({
+        value,
+        sourceIndex,
+      })
+    );
+
+    setItems = iterationContext.setValue;
+  } else {
+    [renderedItems, setItems] = fieldHandle;
+  }
 
   return renderedItems.map(({ value, sourceIndex }, index) => {
   

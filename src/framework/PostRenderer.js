@@ -1,14 +1,24 @@
 import React from "react";
 import {
-  Item,
-  AddItem
+  InitialiseGame,
+  BoardExtensions,
+  Cell,
+  KeyboardExtensions,
+  Key,
+  KeyboardInput,
+  SubmitGuess
 } from "../platform/client";
 import Iterator from "./Iterator";
 
 const componentMap = {
+  InitialiseGame,
+  BoardExtensions,
   Iterator,
-  Item,
-  AddItem
+  Cell,
+  KeyboardExtensions,
+  Key,
+  KeyboardInput,
+  SubmitGuess
 };
 
 export function renderNode(node) {

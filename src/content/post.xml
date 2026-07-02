@@ -1,0 +1,37 @@
+<div className="word-game">
+    <InitialiseGame
+    statusField="status"
+    answerField="answer"
+    />
+    <BoardExtensions>
+    <div className="board">
+        <Iterator dataArrField="board">
+        <div className="row">
+            <Iterator>
+            <Cell className="cell" />
+            </Iterator>
+        </div>
+        </Iterator>
+    </div>
+    </BoardExtensions>
+    <KeyboardExtensions>
+    <div className="keyboard">
+        <Iterator dataArrField="keyboard">
+        <div className="keyboard-row">
+            <Iterator>
+            <Key className="key" />
+            </Iterator>
+        </div>
+        </Iterator>
+    </div>
+    </KeyboardExtensions>
+    <KeyboardInput
+    draftGuessField="draftGuess"
+    statusField="status"
+    />
+    <SubmitGuess
+    draftGuessField="draftGuess"
+    guessesField="guesses"
+    statusField="status"
+    />
+</div>

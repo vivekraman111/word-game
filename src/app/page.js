@@ -1,14 +1,17 @@
 import DataProviderGeneric from "../framework/DataProviderGeneric";
 import { renderNode } from "../framework/PostRenderer";
-import post from "../content/shopping-list.json";
-import data from "../content/shopping-list-data.json";
+import post from "../content/post.json";
+import data from "../content/data.json";
+import { WordGameExtensions } from "../platform/client";
 
 export default function Home() {
   return (
     <div className="App">
-      <DataProviderGeneric schema={data}>
-          {renderNode(post)}
-      </DataProviderGeneric>
+      <WordGameExtensions>
+        <DataProviderGeneric schema={data}>
+            {renderNode(post)}
+        </DataProviderGeneric>
+      </WordGameExtensions>
     </div>
   );
 }
